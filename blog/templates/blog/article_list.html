@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}文章列表{% endblock %}
+
+{% block content %}
+<h1>文章列表</h1>
+
+{% for article in articles %}
+  <div class="card">
+    <h2 class="article-title">{{ article.title }}</h2>
+    <p class="article-content">{{ article.content|truncatechars:100 }}</p>
+
+    <div style="display:flex; align-items:center; margin-top:10px;">
+      {% if article.author.profile.avatar %}
+        <img src="{{ article.author.profile.avatar.url }}" alt="头像" width="50" height="50" style="border-radius:50%; margin-right:10px;">
+      {% else %}
+        <img src="/static/default_avatar.png" width="50" height="50" style="border-radius:50%; margin-right:10px;">
+      {% endif %}
+      <div>
+        <strong>{{ article.author.username }}</strong><br>
+        <small>{{ article.author.profile.bio|default:"这个作者很神秘，还没有简介。" }}</small>
+      </div>
+    </div>
+  </div>
+{% empty %}
+  <p>暂无文章。</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}发布文章{% endblock %}
+
+{% block extra_css %}
+    {{ form.media.css }}
+    <style>
+        .django-ckeditor-widget {
+            width: 100%;
+        }
+        .cke_chrome {
+            width: 100% !important;
+        }
+        .cke_inner {
+            width: 100% !important;
+        }
+        .cke_contents {
+            width: 100% !important;
+        }
+        .cke_contents iframe {
+            width: 100% !important;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if user.is_authenticated %}
+    <h2>发布新文章</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.title.label_tag }}
+            {{ form.title }}
+        </div>
+        <div class="form-group">
+            {{ form.content.label_tag }}
+            <div style="width: 100%;">
+                {{ form.content }}
+            </div>
+        </div>
+        <button type="submit" class="btn">发布</button>
+    </form>
+    <a href="{% url 'index' %}" class="btn" style="margin-top: 10px;">返回首页</a>
+    {% else %}
+    <p>请先<a href="{% url 'user_login' %}">登录</a>后再发布文章。</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    {{ form.media.js }}
+{% endblock %}

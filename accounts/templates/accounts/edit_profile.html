@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}编辑资料{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>编辑资料</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="{{ form.phone.id_for_label }}">手机号：</label>
+            {{ form.phone }}
+        </div>
+        <div class="form-group">
+            <label for="{{ form.avatar.id_for_label }}">头像：</label>
+            {{ form.avatar }}
+        </div>
+        <div class="form-group">
+            <label for="{{ form.bio.id_for_label }}">个人简介：</label>
+            {{ form.bio }}
+        </div>
+        <button type="submit" class="btn">保存</button>
+    </form>
+    <p style="margin-top: 1rem;"><a href="{% url 'profile' %}">返回</a></p>
+</div>
+{% endblock %}

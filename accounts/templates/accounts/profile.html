@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}我的资料{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>我的资料</h2>
+
+    {% if user.profile.avatar %}
+        <img src="{{ user.profile.avatar.url }}" alt="头像" width="100" style="border-radius: 50%;">
+    {% else %}
+        <p>暂无头像</p>
+    {% endif %}
+
+    <p><strong>用户名：</strong>{{ user.username }}</p>
+    <p><strong>手机号：</strong>{{ user.profile.phone }}</p>
+    <p><strong>简介：</strong>{{ user.profile.bio }}</p>
+
+    <a href="{% url 'edit_profile' %}" class="btn">编辑资料</a>
+    <a href="{% url 'index' %}" class="btn">返回首页</a>
+</div>
+{% endblock %}
