@@ -11,7 +11,7 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
-            <a class="navbar-brand" href="{% url 'index' %}">我的博客</a>
+            <a class="navbar-brand" href="{% url 'index' %}">HLT的博客</a>
             <div class="navbar-nav ms-auto">
                 {% if user.is_authenticated %}
                     <a class="nav-link" href="{% url 'profile' %}">{{ user.username }}</a>
